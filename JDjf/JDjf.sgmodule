@@ -1,0 +1,23 @@
+#!name=京东京粉
+#!desc=京东商品一键转京粉返利链接 3.6（Surge 版）
+#!author=Tartarus2014
+#!homepage=https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
+#!system=ios,mac
+
+# 京东京粉（Surge 版）3.6：托管在 GitHub xlpeak/surge-modules
+# 移植来源：https://raw.githubusercontent.com/idodo777/Me/main/JDjf/JDjf.yaml（Egern 版）
+# 脚本写法改回上游老版 JD_Pirce.sgmodule 同款老格式（http-response <正则> script-path=...），不再用 name = type=... 新格式
+# 顺序：Surge 每个请求只跑第一个匹配的 http-response 脚本，union_message 捕获必须排在宽泛的 api.m.jd.com 前面
+
+[Script]
+http-response ^https?://api\.m\.jd\.com/.*functionId=union_message script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jd-union-surge.js, requires-body=true, max-size=8388608, timeout=5, argument=true, tag=京粉CK捕获-京粉App
+http-response ^https?://api\.m\.jd\.com/ script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jdjf-surge.js, requires-body=true, max-size=8388608, timeout=10, argument=true, tag=京粉全功能
+http-response ^https?://union\.jd\.com/ script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jd-union-surge.js, requires-body=true, max-size=8388608, timeout=5, argument=true, tag=CK自动捕获
+http-request ^https?://item\.m\.jd\.com/product/\d+\.html script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jd-h5-surge.js, timeout=10, argument=true, tag=H5商品页转链
+http-request ^https?://item\.jd\.com/\d+\.html script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jd-h5-surge.js, timeout=10, argument=true, tag=H5商品页转链-桌面版
+http-request ^https?://item\.m\.jd\.com/ware/view\.action\?wareId=\d+ script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jd-h5-surge.js, timeout=10, argument=true, tag=H5商品页转链-微信
+http-request ^https?://ccc-x\.jd\.com/dsp/nc script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jd-h5-surge.js, timeout=10, argument=true, tag=京粉H5点击转链
+http-request ^https?://in\.m\.jd\.com/product/graphext/\d+\.html script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jd-h5-surge.js, timeout=10, argument=true, tag=京东App图文详情页转链
+
+[MITM]
+hostname = %APPEND% api.m.jd.com, union.jd.com, item.m.jd.com, item.jd.com, ccc-x.jd.com, in.m.jd.com
