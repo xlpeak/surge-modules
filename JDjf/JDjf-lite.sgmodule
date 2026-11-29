@@ -1,0 +1,10 @@
+#!name=京东京粉-精简版
+#!desc=京东商品一键转京粉返利链接 3.6（Surge 版，仅保留 CK 捕获与商品详情转链）
+
+[Script]
+http-response ^https?://api\.m\.jd\.com/.*functionId=union_message script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jd-union-surge.js, requires-body=true, timeout=5, tag=京粉CK捕获-京粉App
+http-response ^https?://api\.m\.jd\.com/ script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jdjf-surge.js, requires-body=true, timeout=10, tag=京粉全功能
+http-response ^https?://union\.jd\.com/ script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jd-union-surge.js, requires-body=true, timeout=5, tag=CK自动捕获
+
+[MITM]
+hostname = %APPEND% api.m.jd.com, union.jd.com
