@@ -22,3 +22,16 @@ https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/JDjf.sgmodule
 - `jdjf-surge.js` — api.m.jd.com 商品详情转链
 - `jd-union-surge.js` — 京粉 Cookie 自动捕获
 - `jd-h5-surge.js` — H5 商品页转链
+
+## Egern 版 3.7（修复版，2026-12-01）
+
+Egern 从 URL 安装：
+
+```
+https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/JDjf.yaml
+```
+
+修复：原版 3.6 里宽泛的 `api.m.jd.com/`（京粉全功能）排在前面，`union_message` 的请求先被它接走，CK 捕获脚本根本没机会跑，打开京粉 App 什么通知都没有。3.7 把 CK 捕获调到最前，`jd-union` 升级到 v9（先判 Cookie 再读 body）。
+
+- `JDjf.yaml` — Egern 模块 3.7
+- `jd-union-v9.js` — CK 自动捕获 v9（Egern 版）

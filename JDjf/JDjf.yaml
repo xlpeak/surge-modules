@@ -1,0 +1,98 @@
+# 京东京粉（Egern 版）
+#
+# 3.7 修复版（2026-12-01）：打开京粉 App 不弹 CK 获取的修复
+# 病根：原版 scriptings 里宽泛的 ^https?://api\.m\.jd\.com/（京粉全功能 jdjf.js）
+# 排在前面，union_message 的请求先被它接走，CK 捕获脚本 jd-union 根本没机会跑；
+# jdjf.js 对非商品详情请求是静默返回的，所以打开京粉什么通知都没有。
+# 3.7 把“CK 自动捕获（京粉 App）”调到最前，宽泛的放后面；jd-union 也升级到
+# v9（先判请求里的 Cookie 再读响应 body，body 被别的脚本读走也不拦通知，
+# functionId 在 POST 体里时也能认出来）。
+# 其余脚本、MITM 域名、开关与原版 3.6 一致。
+#
+# 京粉转链：上游作者 Tartarus2014（脚本）/ sempliciy（Surge 模块），上游更新：脚本 2021-11-03；模块 2022-06-08
+#
+# 拦截数量：6（api.m.jd.com、union.jd.com、item.m.jd.com、item.jd.com、ccc-x.jd.com、in.m.jd.com）
+#
+# 脚本数量：3（jdjf.js 一键转京粉返利链接；jd-union-v9.js CK 自动捕获 + 网页转链凭证捕获；jd-h5-v19.js 京东 App 商品页 + 京粉 H5 点击转链 + shortUrl 分享链转链）
+#
+# 上游来源：https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
+#
+# 脚本来源：https://github.com/Tartarus2014/Script/blob/master/jf_Convert.js
+#
+# 注意：转链走联盟站万能转链同款接口（appid=unionpc + loginType=3 + POST），Cookie 用 jd-union-v9.js 从 union.jd.com 网页会话里抓的 flash+thor（App 的 pt_key/wskey 不认）；
+#
+#   wskey 自动同步走独立的 JDwskey 模块。
+#
+name: 京东京粉
+description: 京东商品一键转京粉返利链接 3.7
+author: Tartarus2014
+homepage: https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
+
+env_schema:
+  JF_CONVERT:
+    name: "京粉转链"
+    description: "打开商品自动转京粉返利链接，点通知一键跳转"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  JDUNION:
+    name: "CK 自动捕获"
+    description: "打开京粉/联盟站即抓 Cookie 供转链用；CK 失效时自动提醒"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+
+scriptings:
+  - http_response:
+      name: CK 自动捕获（京粉 App）
+      match: '^https?://api\.m\.jd\.com/.*functionId=union_message'
+      script_url: https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jd-union-v9.js
+      body_required: true
+  - http_response:
+      name: CK 自动捕获
+      match: '^https?://union\.jd\.com/'
+      script_url: https://raw.githubusercontent.com/xlpeak/surge-modules/main/JDjf/jd-union-v9.js
+      body_required: true
+  - http_response:
+      name: 京粉全功能
+      match: '^https?://api\.m\.jd\.com/'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf.js?v=16
+      body_required: true
+      timeout: 30
+      max_size: 8388608
+  - http_request:
+      name: H5 商品页转链
+      match: '^https?://item\.m\.jd\.com/product/\d+\.html'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v19.js
+  - http_request:
+      name: H5 商品页转链（桌面版）
+      match: '^https?://item\.jd\.com/\d+\.html'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v19.js
+  - http_request:
+      name: H5 商品页转链（微信 view.action）
+      match: '^https?://item\.m\.jd\.com/ware/view\.action\?wareId=\d+'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v19.js
+  - http_request:
+      name: 京粉 H5 点击转链
+      match: '^https?://ccc-x\.jd\.com/dsp/nc'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v19.js
+  - http_request:
+      name: 京东 App 图文详情页转链
+      match: '^https?://in\.m\.jd\.com/product/graphext/\d+\.html'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v19.js
+  - http_request:
+      name: 京粉转链-短链生成（购物车/订单/常购）
+      match: '^https?://api\.m\.jd\.com/.*functionId=shortUrl'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v19.js
+      body_required: true
+
+mitm:
+  hostnames:
+    - api.m.jd.com
+    - union.jd.com
+    - item.m.jd.com
+    - item.jd.com
+    - ccc-x.jd.com
+    - in.m.jd.com
