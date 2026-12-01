@@ -1,0 +1,12 @@
+#!name=X 去广告
+#!desc=过滤 X 时间线、搜索及详情中的推广条目（实验版）
+
+[Script]
+http-response ^https://(?:(?:api|mobile)\.)?(?:x|twitter)\.com/(?:i/api/)?graphql/[^/]+/(?:HomeTimeline|HomeLatestTimeline|TweetDetail|SearchTimeline|UserTweets|UserTweetsAndReplies)(?:\?|$) script-path=https://raw.githubusercontent.com/xlpeak/surge-modules/main/X/X-AdBlock.js, requires-body=true, timeout=10, tag=X时间线去广告
+
+[Rule]
+DOMAIN, analytics.twitter.com, REJECT
+DOMAIN-SUFFIX, ads-twitter.com, REJECT
+
+[MITM]
+hostname = %APPEND% x.com, api.x.com, mobile.x.com, twitter.com, api.twitter.com, mobile.twitter.com

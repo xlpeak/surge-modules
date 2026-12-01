@@ -37,3 +37,11 @@ Surge → 模块 → 安装新模块 → 粘贴上面链接。装好后：
 
 - 脚本改自 devchristian1337/loon-plugins 的 X AdBlock（Loon 版，实测过的 HomeTimeline / HomeLatestTimeline 过滤逻辑），按 Surge 的 `$response` / `$done` 写法改写，默认值写死在脚本里，逻辑未改。
 - 两条 REJECT 规则参考 zirawell/R-Store 的 Twitter 模块（只取了明确是广告/统计的两个域名，没照搬可能影响 App 功能的域名）。
+
+## App 测试版（实验版，待真机验证）
+
+- 模块：`X-AdBlock-App.sgmodule`，脚本：`X-AdBlock.js`
+- 模块正文由用户提供（GPT 起草），修过三处才可用：`script-path` 由相对路径 `X-AdBlock.js` 改为 GitHub raw 绝对地址（链接安装时 Surge 找不到相对路径的脚本）；去掉了 `#!category`（按京粉模块的教训，模块头只留 `#!name` / `#!desc`）；去掉了 `max-size=2097152`（超大响应会被跳过，等于静默失效）；补了两条广告追踪 REJECT 规则。
+- 覆盖：HomeTimeline / HomeLatestTimeline / TweetDetail / SearchTimeline / UserTweets / UserTweetsAndReplies，MITM 增加 api.x.com / api.twitter.com / mobile.*。
+- 判定：除推广字段和 entryId 前缀外，增加 socialContext 文案（已推广/Promoted 等，前缀匹配，正常转推不会误伤）和 clientEventInfo.component，样例验证通过。
+- 怎么验：先关掉网页版模块，只开测试版，打开 X App 刷首页。时间线刷不出来 = 证书锁定，删测试版；推广没了 = App 可行。
