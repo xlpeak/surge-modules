@@ -1,0 +1,19 @@
+#!name=Gemini 地区解锁
+#!desc=把 Gemini 网页版、AI Studio 与 Gemini API 的流量强制走代理；必须配合日本/美国/新加坡/台湾节点使用，香港节点对 API 无效
+#!author=xlpeak
+
+[Rule]
+# Gemini 网页版 / App
+DOMAIN-SUFFIX, gemini.google.com, PROXY
+DOMAIN-SUFFIX, bard.google.com, PROXY
+# Google AI Studio
+DOMAIN-SUFFIX, aistudio.google.com, PROXY
+DOMAIN-SUFFIX, ai.google.dev, PROXY
+DOMAIN-SUFFIX, makersuite.google.com, PROXY
+# Gemini API（含 gemini-api-cli 走的接口）
+DOMAIN-SUFFIX, generativelanguage.googleapis.com, PROXY
+# Vertex AI（Google Cloud 的 Gemini 接口）
+DOMAIN-SUFFIX, aiplatform.googleapis.com, PROXY
+# Google 账号登录 / token 刷新（CLI 登录用，国内直连不通）
+DOMAIN-SUFFIX, accounts.google.com, PROXY
+DOMAIN-SUFFIX, oauth2.googleapis.com, PROXY
