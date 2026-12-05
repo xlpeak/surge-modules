@@ -1,11 +1,11 @@
 # Gemini 地区解锁（RULE-SET，用在 Surge 配置 [Rule] 里）
-# 用法：RULE-SET,https://raw.githubusercontent.com/xlpeak/surge-modules/main/Gemini/Gemini.list,PROXY
-DOMAIN-SUFFIX, gemini.google.com, PROXY
-DOMAIN-SUFFIX, bard.google.com, PROXY
-DOMAIN-SUFFIX, aistudio.google.com, PROXY
-DOMAIN-SUFFIX, ai.google.dev, PROXY
-DOMAIN-SUFFIX, makersuite.google.com, PROXY
-DOMAIN-SUFFIX, generativelanguage.googleapis.com, PROXY
-DOMAIN-SUFFIX, aiplatform.googleapis.com, PROXY
-DOMAIN-SUFFIX, accounts.google.com, PROXY
-DOMAIN-SUFFIX, oauth2.googleapis.com, PROXY
+# 用法：RULE-SET,https://raw.githubusercontent.com/xlpeak/surge-modules/main/Gemini/Gemini.list,AIGC
+DOMAIN-SUFFIX, gemini.google.com, AIGC
+DOMAIN-SUFFIX, bard.google.com, AIGC
+DOMAIN-SUFFIX, aistudio.google.com, AIGC
+DOMAIN-SUFFIX, ai.google.dev, AIGC
+DOMAIN-SUFFIX, makersuite.google.com, AIGC
+DOMAIN-SUFFIX, generativelanguage.googleapis.com, AIGC
+DOMAIN-SUFFIX, aiplatform.googleapis.com, AIGC
+DOMAIN-SUFFIX, accounts.google.com, AIGC
+DOMAIN-SUFFIX, oauth2.googleapis.com, AIGC
