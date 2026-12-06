@@ -1,14 +1,82 @@
 proxies:
-  - name: "UR-JP-pinned"
-    type: http
-    server: by-us-fmt-5-edge-1.bringyour.com
-    port: 7154
-    username: "06H4IP1QM6ULL9ILEPNK8M4PQTBQ79E8GSF2OSOHC5E71DP0EKVUOF5U3K"
-    password: ""
-    skip-cert-verify: true
+- name: UR-JP-pinned
+  type: http
+  server: by-us-fmt-5-edge-1.bringyour.com
+  port: 7154
+  username: 06H4IP1QM6ULL9ILEPNK8M4PQTBQ79E8GSF2OSOHC5E71DP0EKVUOF5U3K
+  password: ''
+  skip-cert-verify: true
+- name: HY2-Tokyo
+  type: hysteria2
+  server: 152.70.108.253
+  port: 443
+  password: 52ebf097805c65e3dddf4d012ce111c5
+  sni: 152.70.108.253
+  skip-cert-verify: true
+- name: VLESS-CF-WS
+  type: vless
+  server: bm9uzto1ntazmjzlmy0ymjg4ltq0yzqtytdmyi02ymnhnjk1yjljn2zadmxlc3mumtg4odgwmc54exo6ndqz
+  port: null
+  uuid: ''
+  udp: true
+  tls: true
+  servername: vless.1888800.xyz
+  network: ws
+  ws-opts:
+    path: /vless-cf
+    headers:
+      Host: vless.1888800.xyz
+- name: LA-VLESS-Reality
+  type: vless
+  server: bm9uztoxzdmyzdgwyi02ote2ltq0nmytyji0oc1kzme2ztc2mdfmywramtqyljexljiyns4xmzu6ndqz
+  port: null
+  uuid: ''
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: iA6XZMWa1XgTRnf6eTADIs-kUw10SXM9Lrj0T8oxMnU
+    short-id: d47f75e3905d70e3
+- name: LA-Hy2
+  type: hysteria2
+  server: 142.11.225.135
+  port: 24135
+  password: UCxmCxK8UAUBN1sjrb8s
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  ports: 20000-30000
+- name: LA-Trojan
+  type: trojan
+  server: 142.11.225.135
+  port: 8448
+  password: 150833dfc82ffe2bd854fb9e684f7797
+  sni: www.bing.com
+  skip-cert-verify: true
+- name: LA-TUIC
+  type: tuic
+  server: 142.11.225.135
+  port: 8446
+  uuid: 1d32d80b-6916-446f-b248-dfa6e7601fad
+  password: zv9RdwOnhOgncZ9mVVhf
+  sni: www.bing.com
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+  skip-cert-verify: true
 proxy-groups:
-  - name: "UR"
-    type: select
-    proxies: ["UR-JP-pinned"]
+- name: UR
+  type: select
+  proxies:
+  - UR-JP-pinned
+  - HY2-Tokyo
+  - VLESS-CF-WS
+  - LA-VLESS-Reality
+  - LA-Hy2
+  - LA-Trojan
+  - LA-TUIC
 rules:
-  - MATCH,UR
+- MATCH,UR
