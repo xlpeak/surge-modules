@@ -1,0 +1,14 @@
+proxies:
+  - name: "UR-JP-pinned"
+    type: http
+    server: by-us-fmt-5-edge-1.bringyour.com
+    port: 7154
+    username: "06H4IP1QM6ULL9ILEPNK8M4PQTBQ79E8GSF2OSOHC5E71DP0EKVUOF5U3K"
+    password: ""
+    skip-cert-verify: true
+proxy-groups:
+  - name: "UR"
+    type: select
+    proxies: ["UR-JP-pinned"]
+rules:
+  - MATCH,UR
