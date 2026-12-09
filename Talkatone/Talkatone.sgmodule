@@ -1,0 +1,147 @@
+#!name=Talkatone
+#!desc=Talkatone 日常使用模块：去广告 + tktn.be/tktn.at 走 AIGC（美国节点），其余 Talkatone 域名走 Proxy。装完先彻底退出 Talkatone 再重开。
+#!author=奶思, LOWERTOP
+#!category=奶思的模块
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e5/6d/d9/e56dd9c8-b8e5-c5f3-9ec6-0dcaccb56bd6/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/104x104bb.jpg
+#!raw-url=https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partT/Talkatone.sgmodule
+#!tg-channel=https://t.me/inaisi
+#!date=2026-11-11 21:17:23
+#############################################
+# GitHub 常驻版（2026-12-09）：内容就是 2026-11-21 的 v6，规则一条没改，
+# 只是换到 xlpeak/surge-modules，不会再过期。之前 muse.ai 的下载链接
+# 2026-11-23 已过期，没装上 v6 的话装这个。
+# 注意：这个模块只管登录后的日常使用。Talkatone 会主动拦 VPN/机房 IP 登录，
+# 登录那一步如果报“blocked by your network”，先换个美国节点试，
+# 机房节点被拦就换住宅出口；上游原模块也写了，登录失败可把 tktn.at
+# 临时改 DIRECT 登上后再改回来（国内直连一般走不通，仅作备选）。
+# v6（2026-11-21）：tktn.be / tktn.at 改走 AIGC 组（美国节点），
+# xmpp*.tktn.be 也一起改到 AIGC，不然消息/XMPP 还走 Proxy。
+# 其余 Talkatone 域名和 IP 段仍走 Proxy，不变。
+# v5（2026-11-21）：只改大小写，PROXY → Proxy
+# 你截图里策略组叫 Proxy（首字母大写），不是 PROXY，
+# Surge 策略名区分大小写，v4 全大写被报“未知策略”，规则全部失效。
+# v5 其余和 v4 一样，全部走代理，不留 DIRECT。
+# 用户实测：模块全关、Surge 全关都连不上，用小火箭全局才连上
+# —— 说明在用户这里 Talkatone 必须走代理，直连走不通；
+# 小火箭全局 = 所有流量都走代理，所以能连。
+# v3 的错误：照抄 LOWERTOP，把 talkatone.com 等 9 个域和 5 个 IP 段设成 DIRECT，
+# 那在海外用户那里能用，在用户这里直连就是连不上。
+# v4/v5 改动：Talkatone 相关全部改 Proxy，不留任何 DIRECT，
+# 另加 DOMAIN-WILDCARD,xmpp*.tktn.be,AIGC（Talkatone 的 XMPP 连接，v6 改 AIGC）
+# 注意：
+#   1. Proxy 指你 Surge 里默认的代理策略组；如果你的策略组不叫 Proxy，
+#      把下面所有 Proxy 改成你的策略组名
+#   2. 代理组里一定要选一个美国节点，Talkatone 是美国服务，
+#      小火箭全局能连，大概率就是它当时用的美国节点；
+#      换到新加坡/香港等节点很可能还是连不上
+#   3. 去广告 REJECT 在前，分流 Proxy 在后，顺序不变
+# fmz200 源文件 33 条，spadsync.com、inner-active.mobi 各重复 1 次，已去重；
+# #DOMAIN-SUFFIX,akamaized.net 源文件注释掉，保持不启用。
+# LOWERTOP 的 firebase*（安装/日志/远程配置/崩溃上报）不收，不是广告；
+# app-analytics-services.com 在 LOWERTOP .list 里被注释掉，不收。
+# v2 的 lb-iad-*.tktn.be 已删，不再拦 Talkatone 自家域名。
+
+[Rule]
+DOMAIN-SUFFIX,tappx.com,REJECT
+DOMAIN-SUFFIX,impression.link,REJECT
+DOMAIN-SUFFIX,jampp.com,REJECT
+DOMAIN-SUFFIX,adrta.com,REJECT
+DOMAIN-SUFFIX,googlesyndication-cn.com,REJECT
+DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
+DOMAIN-SUFFIX,fonts.gstatic.cn,REJECT
+DOMAIN-SUFFIX,pomodoromedia.com,REJECT
+DOMAIN-SUFFIX,zemanta.com,REJECT
+DOMAIN-SUFFIX,mobilefuse.com,REJECT
+DOMAIN-SUFFIX,outbrainimg.com,REJECT
+DOMAIN-SUFFIX,trustarc.com,REJECT
+DOMAIN-SUFFIX,truste.com,REJECT
+DOMAIN-SUFFIX,adsrvr.org,REJECT
+DOMAIN-SUFFIX,outbrain.com,REJECT
+DOMAIN-SUFFIX,inhousedsp.com,REJECT
+DOMAIN-SUFFIX,i.sng.link,REJECT
+DOMAIN-SUFFIX,inner-active.mobi,REJECT
+DOMAIN-SUFFIX,richmob.cn,REJECT
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,ads.pubmatic.com,REJECT
+DOMAIN-SUFFIX,bidder.criteo.com,REJECT
+DOMAIN-SUFFIX,gum.criteo.com,REJECT
+DOMAIN-SUFFIX,smaato.net,REJECT
+DOMAIN-SUFFIX,spadsync.com,REJECT
+DOMAIN-SUFFIX,ads.inmobi.com,REJECT
+#DOMAIN-SUFFIX,akamaized.net,REJECT
+DOMAIN-SUFFIX,tpc.googlesyndication.com,REJECT
+DOMAIN-SUFFIX,googleadsserving.cn,REJECT
+DOMAIN-SUFFIX,googleads.g.doubleclick.net,REJECT
+DOMAIN-SUFFIX,4dvertible.com,REJECT
+DOMAIN-SUFFIX,smadex.com,REJECT
+DOMAIN-SUFFIX,eqt-gc.rendering.sharethrough.com,REJECT
+DOMAIN-SUFFIX,sdkc.vervegroupinc.net,REJECT
+DOMAIN-SUFFIX,api.nextgen.verve.net,REJECT
+DOMAIN-SUFFIX,smartadserver.com,REJECT
+DOMAIN-SUFFIX,tk0x1.com,REJECT
+DOMAIN-SUFFIX,bidswitch.net,REJECT
+DOMAIN-SUFFIX,iteleserve.com,REJECT
+DOMAIN-SUFFIX,serveteck.com,REJECT
+DOMAIN-SUFFIX,admob.com,REJECT
+DOMAIN-SUFFIX,adsappier.com,REJECT
+DOMAIN-SUFFIX,appier.net,REJECT
+DOMAIN-SUFFIX,appiersig.com,REJECT
+DOMAIN-SUFFIX,au.w.inmobi.com,REJECT
+DOMAIN-SUFFIX,b.de.inmobi.com,REJECT
+DOMAIN-SUFFIX,cdn.liftoff-creatives.io,REJECT
+DOMAIN-SUFFIX,cdn-f.adsmoloco.com,REJECT
+DOMAIN-SUFFIX,config.inmobi.com,REJECT
+DOMAIN-SUFFIX,cr.adsappier.com,REJECT
+DOMAIN-SUFFIX,criteo.com,REJECT
+DOMAIN-SUFFIX,dspbeacons.ihasdsp.inmobi.com,REJECT
+DOMAIN-SUFFIX,dspbeacons.old.ihasdsp.inmobi.com,REJECT
+DOMAIN-SUFFIX,ep7.facebook.com,REJECT
+DOMAIN-SUFFIX,et-eus.w.inmobi.com,REJECT
+DOMAIN-SUFFIX,fundingchoicesmessages.google.com,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,i.l.inmobicdn.net,REJECT
+DOMAIN-SUFFIX,i.l-dsp.inmobicdn.net,REJECT
+DOMAIN-SUFFIX,ic.de.inmobi.com,REJECT
+DOMAIN-SUFFIX,impression-asia.liftoff.io,REJECT
+DOMAIN-SUFFIX,mt-usw.appiersig.com,REJECT
+DOMAIN-SUFFIX,pubmatic.com,REJECT
+DOMAIN-SUFFIX,skadnetworks.fyber.com,REJECT
+DOMAIN-SUFFIX,supply.inmobicdn.net,REJECT
+DOMAIN-SUFFIX,taboola.com,REJECT
+DOMAIN-SUFFIX,tr-asia.adsmoloco.com,REJECT
+DOMAIN-SUFFIX,view.adjust.com,REJECT
+DOMAIN-SUFFIX,vst.c.appier.net,REJECT
+DOMAIN-SUFFIX,www.googletagservices-cn.com,REJECT
+
+# 以下为 Talkatone 相关，全部走代理（v4：DIRECT 已全部改成 Proxy）
+# v6：tktn.be / tktn.at / xmpp*.tktn.be 改走 AIGC（美国节点）
+DOMAIN-WILDCARD,xmpp*.tktn.be,AIGC
+DOMAIN-SUFFIX,tktn.at,AIGC
+DOMAIN-SUFFIX,tktn.be,AIGC
+# 语音留言地址，一般需要代理
+DOMAIN-SUFFIX,vm.talkatone.com,Proxy
+# 贴图服务地址，一般需要代理
+DOMAIN-SUFFIX,tenor.com,Proxy
+DOMAIN-SUFFIX,agkn.com,Proxy
+DOMAIN-SUFFIX,cohere.com,Proxy
+DOMAIN-SUFFIX,crashlytics.com,Proxy
+DOMAIN-SUFFIX,inmobi.com,Proxy
+DOMAIN-SUFFIX,inner-active.mobi,Proxy
+DOMAIN-SUFFIX,ip-api.com,Proxy
+DOMAIN-SUFFIX,kochava.com,Proxy
+DOMAIN-SUFFIX,mobilefuse.com,Proxy
+DOMAIN-SUFFIX,talkatone.com,Proxy
+IP-CIDR,205.164.56.0/24,Proxy,no-resolve
+IP-CIDR,216.172.154.0/24,Proxy,no-resolve
+IP-CIDR,50.117.27.0/24,Proxy,no-resolve
+IP-CIDR,63.251.124.0/24,Proxy,no-resolve
+IP-CIDR,69.46.75.0/24,Proxy,no-resolve
+
+[Map Local]
+^https?:\/\/alt-r\.my\.com\/mobile data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+^https?:\/\/imgx\.jampp\.com\/imgsrv\/tn data-type=tiny-gif status-code=200
+
+[MITM]
+hostname = %APPEND% alt-r.my.com, imgx.jampp.com
