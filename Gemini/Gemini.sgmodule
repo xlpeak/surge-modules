@@ -1,11 +1,22 @@
 #!name=Gemini 地区解锁
-#!desc=把 Gemini 网页版、AI Studio 与 Gemini API 的流量强制走 AIGC 策略组；AIGC 组里选日本/美国/新加坡/台湾节点，香港节点对 API 无效
+#!desc=v3：补 App 用的 alkalimtl-pa 等对话接口域名；全部走 AIGC，AIGC 里选日本/美国/新加坡/台湾节点，香港无效，机房 IP 仍可能报 1060
 #!author=xlpeak
 
 [Rule]
-# Gemini 网页版 / App
+# Gemini 网页版 / App 主入口
 DOMAIN-SUFFIX, gemini.google.com, AIGC
 DOMAIN-SUFFIX, bard.google.com, AIGC
+# Gemini App / 网页版对话核心接口（v2 漏了这组）
+# App 发消息走的不是 generativelanguage，而是 alkalimtl-pa 等 *-pa 接口；
+# 这组没走代理、直连国内 IP 的话，Google 直接判 CN，报 1060
+DOMAIN, alkalimtl-pa.googleapis.com, AIGC
+DOMAIN, alkalimakersuite-pa.clients6.google.com, AIGC
+DOMAIN, proactivebackend-pa.googleapis.com, AIGC
+DOMAIN, cloudcode-pa.googleapis.com, AIGC
+DOMAIN, robinfrontend-pa.googleapis.com, AIGC
+DOMAIN, aisandbox-pa.googleapis.com, AIGC
+DOMAIN, firebaselogging-pa.googleapis.com, AIGC
+DOMAIN-SUFFIX, clients6.google.com, AIGC
 # Google AI Studio
 DOMAIN-SUFFIX, aistudio.google.com, AIGC
 DOMAIN-SUFFIX, ai.google.dev, AIGC
@@ -14,6 +25,10 @@ DOMAIN-SUFFIX, makersuite.google.com, AIGC
 DOMAIN-SUFFIX, generativelanguage.googleapis.com, AIGC
 # Vertex AI（Google Cloud 的 Gemini 接口）
 DOMAIN-SUFFIX, aiplatform.googleapis.com, AIGC
+# googleapis 兜底：防 Google 换新 *-pa 子域名漏网
+DOMAIN-SUFFIX, googleapis.com, AIGC
 # Google 账号登录 / token 刷新（CLI 登录用，国内直连不通）
 DOMAIN-SUFFIX, accounts.google.com, AIGC
 DOMAIN-SUFFIX, oauth2.googleapis.com, AIGC
+DOMAIN, apis.google.com, AIGC
+DOMAIN, ogs.google.com, AIGC

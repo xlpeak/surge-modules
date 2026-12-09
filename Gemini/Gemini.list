@@ -1,11 +1,23 @@
-# Gemini 地区解锁（RULE-SET，用在 Surge 配置 [Rule] 里）
+# Gemini 地区解锁 v3（RULE-SET，用在 Surge 配置 [Rule] 里）
 # 用法：RULE-SET,https://raw.githubusercontent.com/xlpeak/surge-modules/main/Gemini/Gemini.list,AIGC
+# v3 新增：App 对话核心接口 alkalimtl-pa 等 *-pa 域名 + googleapis 兜底
 DOMAIN-SUFFIX, gemini.google.com, AIGC
 DOMAIN-SUFFIX, bard.google.com, AIGC
+DOMAIN, alkalimtl-pa.googleapis.com, AIGC
+DOMAIN, alkalimakersuite-pa.clients6.google.com, AIGC
+DOMAIN, proactivebackend-pa.googleapis.com, AIGC
+DOMAIN, cloudcode-pa.googleapis.com, AIGC
+DOMAIN, robinfrontend-pa.googleapis.com, AIGC
+DOMAIN, aisandbox-pa.googleapis.com, AIGC
+DOMAIN, firebaselogging-pa.googleapis.com, AIGC
+DOMAIN-SUFFIX, clients6.google.com, AIGC
 DOMAIN-SUFFIX, aistudio.google.com, AIGC
 DOMAIN-SUFFIX, ai.google.dev, AIGC
 DOMAIN-SUFFIX, makersuite.google.com, AIGC
 DOMAIN-SUFFIX, generativelanguage.googleapis.com, AIGC
 DOMAIN-SUFFIX, aiplatform.googleapis.com, AIGC
+DOMAIN-SUFFIX, googleapis.com, AIGC
 DOMAIN-SUFFIX, accounts.google.com, AIGC
 DOMAIN-SUFFIX, oauth2.googleapis.com, AIGC
+DOMAIN, apis.google.com, AIGC
+DOMAIN, ogs.google.com, AIGC
