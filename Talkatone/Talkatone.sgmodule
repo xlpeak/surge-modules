@@ -1,5 +1,5 @@
 #!name=Talkatone
-#!desc=Talkatone 日常使用模块：去广告 + tktn.be/tktn.at 走 AIGC（美国节点），其余 Talkatone 域名走 Proxy。装完先彻底退出 Talkatone 再重开。
+#!desc=v7：Talkatone 相关全部走 AIGC（美国节点），Proxy 是 Smart 组会自动选最快节点、不是美国。去广告 69 条不变。装完彻底退出 Talkatone 再重开。
 #!author=奶思, LOWERTOP
 #!category=奶思的模块
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -8,8 +8,14 @@
 #!tg-channel=https://t.me/inaisi
 #!date=2026-11-11 21:17:23
 #############################################
-# GitHub 常驻版（2026-12-09）：内容就是 2026-11-21 的 v6，规则一条没改，
-# 只是换到 xlpeak/surge-modules，不会再过期。之前 muse.ai 的下载链接
+# v7（2026-12-09）：Talkatone 相关全部改走 AIGC，不留 Proxy。
+# 原因见截图：Proxy 是 Smart 策略组，会自动选最快节点（65ms），
+# 几乎肯定不是美国节点（AIGC 里的美国节点是 179ms）；v6 只把
+# tktn.be/at/xmpp 走了 AIGC，talkatone.com、IP 段等还走 Proxy/Smart，
+# 流量一分流到非美国节点，Talkatone 就一直“is connecting”，发不出去。
+# 用户确认是老号（(619) 800-0688，有 11 月/12 月聊天记录），不是注册问题，
+# 是登录后的 XMPP 连接一直连不上。
+# GitHub 常驻版（2026-12-09）：之前 muse.ai 的下载链接
 # 2026-11-23 已过期，没装上 v6 的话装这个。
 # 注意：这个模块只管登录后的日常使用。Talkatone 会主动拦 VPN/机房 IP 登录，
 # 登录那一步如果报“blocked by your network”，先换个美国节点试，
@@ -29,13 +35,11 @@
 # 那在海外用户那里能用，在用户这里直连就是连不上。
 # v4/v5 改动：Talkatone 相关全部改 Proxy，不留任何 DIRECT，
 # 另加 DOMAIN-WILDCARD,xmpp*.tktn.be,AIGC（Talkatone 的 XMPP 连接，v6 改 AIGC）
-# 注意：
-#   1. Proxy 指你 Surge 里默认的代理策略组；如果你的策略组不叫 Proxy，
-#      把下面所有 Proxy 改成你的策略组名
-#   2. 代理组里一定要选一个美国节点，Talkatone 是美国服务，
-#      小火箭全局能连，大概率就是它当时用的美国节点；
+# 注意（v7）：
+#   1. 下面已没有 Proxy，全走 AIGC；AIGC 组里一定要手动选一个美国节点，
+#      不要让 Smart 组自动选，Talkatone 是美国服务，
 #      换到新加坡/香港等节点很可能还是连不上
-#   3. 去广告 REJECT 在前，分流 Proxy 在后，顺序不变
+#   2. 去广告 REJECT 在前，分流 AIGC 在后，顺序不变
 # fmz200 源文件 33 条，spadsync.com、inner-active.mobi 各重复 1 次，已去重；
 # #DOMAIN-SUFFIX,akamaized.net 源文件注释掉，保持不启用。
 # LOWERTOP 的 firebase*（安装/日志/远程配置/崩溃上报）不收，不是广告；
@@ -114,29 +118,29 @@ DOMAIN-SUFFIX,view.adjust.com,REJECT
 DOMAIN-SUFFIX,vst.c.appier.net,REJECT
 DOMAIN-SUFFIX,www.googletagservices-cn.com,REJECT
 
-# 以下为 Talkatone 相关，全部走代理（v4：DIRECT 已全部改成 Proxy）
-# v6：tktn.be / tktn.at / xmpp*.tktn.be 改走 AIGC（美国节点）
+# 以下为 Talkatone 相关，v7 全部走 AIGC（美国节点），不留 Proxy
+# v6 只把 tktn.be/at/xmpp 走了 AIGC，其余还走 Proxy/Smart，会分流到非美国节点
 DOMAIN-WILDCARD,xmpp*.tktn.be,AIGC
 DOMAIN-SUFFIX,tktn.at,AIGC
 DOMAIN-SUFFIX,tktn.be,AIGC
-# 语音留言地址，一般需要代理
-DOMAIN-SUFFIX,vm.talkatone.com,Proxy
-# 贴图服务地址，一般需要代理
-DOMAIN-SUFFIX,tenor.com,Proxy
-DOMAIN-SUFFIX,agkn.com,Proxy
-DOMAIN-SUFFIX,cohere.com,Proxy
-DOMAIN-SUFFIX,crashlytics.com,Proxy
-DOMAIN-SUFFIX,inmobi.com,Proxy
-DOMAIN-SUFFIX,inner-active.mobi,Proxy
-DOMAIN-SUFFIX,ip-api.com,Proxy
-DOMAIN-SUFFIX,kochava.com,Proxy
-DOMAIN-SUFFIX,mobilefuse.com,Proxy
-DOMAIN-SUFFIX,talkatone.com,Proxy
-IP-CIDR,205.164.56.0/24,Proxy,no-resolve
-IP-CIDR,216.172.154.0/24,Proxy,no-resolve
-IP-CIDR,50.117.27.0/24,Proxy,no-resolve
-IP-CIDR,63.251.124.0/24,Proxy,no-resolve
-IP-CIDR,69.46.75.0/24,Proxy,no-resolve
+# 语音留言地址
+DOMAIN-SUFFIX,vm.talkatone.com,AIGC
+# 贴图服务地址
+DOMAIN-SUFFIX,tenor.com,AIGC
+DOMAIN-SUFFIX,agkn.com,AIGC
+DOMAIN-SUFFIX,cohere.com,AIGC
+DOMAIN-SUFFIX,crashlytics.com,AIGC
+DOMAIN-SUFFIX,inmobi.com,AIGC
+DOMAIN-SUFFIX,inner-active.mobi,AIGC
+DOMAIN-SUFFIX,ip-api.com,AIGC
+DOMAIN-SUFFIX,kochava.com,AIGC
+DOMAIN-SUFFIX,mobilefuse.com,AIGC
+DOMAIN-SUFFIX,talkatone.com,AIGC
+IP-CIDR,205.164.56.0/24,AIGC,no-resolve
+IP-CIDR,216.172.154.0/24,AIGC,no-resolve
+IP-CIDR,50.117.27.0/24,AIGC,no-resolve
+IP-CIDR,63.251.124.0/24,AIGC,no-resolve
+IP-CIDR,69.46.75.0/24,AIGC,no-resolve
 
 [Map Local]
 ^https?:\/\/alt-r\.my\.com\/mobile data-type=text data="{}" status-code=200 header="Content-Type:application/json"

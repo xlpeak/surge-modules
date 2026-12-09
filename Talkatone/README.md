@@ -1,7 +1,14 @@
 # Talkatone
 
-Talkatone 去广告 + 分流模块，v6（2026-11-21），2026-12-09 放到 GitHub 常驻，
+Talkatone 去广告 + 分流模块，v7（2026-12-09），2026-12-09 放到 GitHub 常驻，
 之前 muse.ai 的下载链接 2026-11-23 已过期。
+
+v7 改动：Talkatone 相关全部走 AIGC（美国节点），不留 Proxy。
+原因是 Proxy 是 Smart 策略组，会自动选最快节点（65ms），几乎肯定不是
+美国节点（AIGC 里的美国节点是 179ms）；v6 只把 tktn.be/at/xmpp 走了 AIGC，
+talkatone.com、IP 段等还走 Proxy/Smart，流量一分流到非美国节点，
+Talkatone 就一直“Talkatone is connecting”，消息发不出去。
+用户确认是老号（(619) 800-0688，有 11 月/12 月聊天记录），不是注册问题。
 
 源：fmz200 Talkatone（作者奶思，2026-11-11）+ LOWERTOP 列表，去广告 69 条唯一域名，
 MITM 只有 alt-r.my.com 和 imgx.jampp.com。
@@ -19,8 +26,8 @@ https://raw.githubusercontent.com/xlpeak/surge-modules/main/Talkatone/Talkatone.
 
 ## 分流
 
-- `tktn.be`、`tktn.at`、`xmpp*.tktn.be` 走 **AIGC** 组（美国节点）
-- 其余 Talkatone 域名（talkatone.com、vm.talkatone.com 等）和 5 个 IP 段走 **Proxy** 组
+- Talkatone 相关全部走 **AIGC** 组（美国节点）：`tktn.be`、`tktn.at`、
+  `xmpp*.tktn.be`、talkatone.com、vm.talkatone.com、贴图等域名和 5 个 IP 段
 - 去广告域名 REJECT 在前
 
 策略名区分大小写：配置里的组叫 `Proxy`（首字母大写），不是全大写的 PROXY，
